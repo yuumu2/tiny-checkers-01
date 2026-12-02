@@ -1,18 +1,7 @@
-[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/yuumu2/tiny-checkers-01/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
-[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/yuumu2/tiny-checkers-01/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+# Tiny Checkers
 
-# tiny-checkers-01 entry
+Tiny Checkers plays English draughts for the Makefun competition. Its Python entrypoint, `main.py`, takes positions and legal moves from the competition environment over HTTP.
 
-A <=4KB Python engine for English draughts (checkers), entered in the
-[make.fun tiny-checkers-01 bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201).
-`main.py` is the whole entry: it speaks the contest environment protocol
-on stdin/stdout and plays both colours.
+The engine generates moves on four bitboards. It follows compulsory captures through every jump in the sequence, and a man that crowns ends its move. It checks its choice against the environment's legal moves and falls back to the lexicographically first offered move if the lists disagree.
 
-Design: 32-square bitboards, negamax alpha-beta with quiescence over
-captures, transposition table, and a fixed node budget (no wall clock),
-so every replay is bit-identical. Evaluation uses per-square tables with
-a king worth 275, a runner bonus for unblocked promotion runs, back-rank
-guards, and steering toward the 40-quiet-ply draw when behind.
-
-Local practice trial (kit harness): Elo 1081 vs the 396 baseline port.
+Search uses iterative-deepening alpha-beta with capture quiescence and a transposition table that lasts for one game. The base budget is **4,000 nodes per move**, rising to 8,000 with six to eight pieces and 16,000 with five or fewer. Evaluation values a man at **100** and a king at **300**, with adjustments for square placement, promotion prospects, and the no-capture draw count.
